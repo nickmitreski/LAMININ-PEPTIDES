@@ -18,6 +18,7 @@ import {
 } from '../data/coaPdfs';
 import { CheckCircle, FileCheck, Award, FlaskConical, Target, FileText } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { ROUTE_SEO } from '../seo/routeMeta';
 import useScrollReveal from '../hooks/useScrollReveal';
 import { useShopImages } from '../context/ShopImagesContext';
 
@@ -53,10 +54,7 @@ function buildCoaCardEntries(peptides: Peptide[]): CoaCardEntry[] {
 }
 
 export default function COA() {
-  useDocumentTitle(
-    'Certificates of Analysis',
-    'Browse and download certificates of analysis for our research peptide range. Independently verified purity, mass, and identity data.'
-  );
+  useDocumentTitle(ROUTE_SEO['/coa'].title, ROUTE_SEO['/coa'].description);
   const [searchTerm, setSearchTerm] = useState('');
   const { ref: gridRef, revealed: gridRevealed } = useScrollReveal<HTMLDivElement>();
   const { allProducts, getLiveCatalogEntry } = useShopImages();

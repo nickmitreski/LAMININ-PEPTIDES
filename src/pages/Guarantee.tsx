@@ -4,14 +4,12 @@ import PolicySectionHeading from '../components/legal/PolicySectionHeading';
 import { Text } from '../components/ui/Typography';
 import { FlaskConical, Target, ShieldCheck, Info, Award } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { ROUTE_SEO } from '../seo/routeMeta';
 import useScrollReveal from '../hooks/useScrollReveal';
 
 /** Aligned with the Purity Assurance Guarantee (March 2026). */
 export default function Guarantee() {
-  useDocumentTitle(
-    'Purity Assurance Guarantee',
-    'Our purity assurance guarantee: independently verified ≥99% purity, certificates of analysis, and replacement policy.'
-  );
+  useDocumentTitle(ROUTE_SEO['/guarantee'].title, ROUTE_SEO['/guarantee'].description);
   const { ref: contentRef, revealed: contentRevealed } = useScrollReveal<HTMLDivElement>();
 
   return (

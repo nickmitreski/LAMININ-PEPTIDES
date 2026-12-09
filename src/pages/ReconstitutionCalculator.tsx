@@ -5,6 +5,7 @@ import PageTopBanner from '../components/ui/PageTopBanner';
 import Button from '../components/ui/Button';
 import { Heading, Label, Text } from '../components/ui/Typography';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { ROUTE_SEO } from '../seo/routeMeta';
 import { useShopImages } from '../context/ShopImagesContext';
 import useScrollReveal from '../hooks/useScrollReveal';
 import { PEPTIDE_ID_TO_CFG, PRODUCT_MAPPINGS } from '../data/productMappings';
@@ -37,10 +38,7 @@ function parseMgFromText(value: string): number | null {
 }
 
 export default function ReconstitutionCalculator() {
-  useDocumentTitle(
-    'Reconstitution Calculator',
-    'Peptide reconstitution calculator for research workflows. Convert vial strength and diluent volume into concentration, mL draw amount, and U-100 insulin units.'
-  );
+  useDocumentTitle(ROUTE_SEO['/reconstitution-calculator'].title, ROUTE_SEO['/reconstitution-calculator'].description);
 
   const [desiredDoseMg, setDesiredDoseMg] = useState('0.5');
   const [vialStrengthMg, setVialStrengthMg] = useState('10');

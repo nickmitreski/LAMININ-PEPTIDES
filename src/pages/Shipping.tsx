@@ -4,14 +4,12 @@ import PolicySectionHeading from '../components/legal/PolicySectionHeading';
 import { Text } from '../components/ui/Typography';
 import { Truck, MapPin, Package } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { ROUTE_SEO } from '../seo/routeMeta';
 import useScrollReveal from '../hooks/useScrollReveal';
 
 /** Shipping terms (April 2026). */
 export default function Shipping() {
-  useDocumentTitle(
-    'Shipping',
-    'Express shipping terms across Australia: delivery windows, packaging, tracking, and discretion.'
-  );
+  useDocumentTitle(ROUTE_SEO['/shipping'].title, ROUTE_SEO['/shipping'].description);
   const { ref: contentRef, revealed: contentRevealed } = useScrollReveal<HTMLDivElement>();
 
   return (

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && tsx --tsconfig tsconfig.app.json scripts/prerender-seo.ts",
     "images:optimize": "bash scripts/optimize-product-images.sh",
     "build:strip-originals": "vite build && bash scripts/postbuild-strip-originals.sh",
     "lint": "eslint .",

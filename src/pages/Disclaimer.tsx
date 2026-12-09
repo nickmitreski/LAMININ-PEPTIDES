@@ -2,14 +2,12 @@ import Section from '../components/layout/Section';
 import PageTopBanner from '../components/ui/PageTopBanner';
 import { Heading, Text } from '../components/ui/Typography';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { ROUTE_SEO } from '../seo/routeMeta';
 import useScrollReveal from '../hooks/useScrollReveal';
 
 /** Research-use disclaimer (March 2026). */
 export default function Disclaimer() {
-  useDocumentTitle(
-    'Disclaimer',
-    'Research-use disclaimer: products supplied by Laminin Peptide Lab are strictly for laboratory research and not for human or veterinary use.'
-  );
+  useDocumentTitle(ROUTE_SEO['/disclaimer'].title, ROUTE_SEO['/disclaimer'].description);
   const { ref: contentRef, revealed: contentRevealed } = useScrollReveal<HTMLDivElement>();
 
   return (

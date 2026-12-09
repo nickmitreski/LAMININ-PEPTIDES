@@ -9,6 +9,7 @@ import { Heading, Text } from '../components/ui/Typography';
 import { sendContactMessage } from '../services/emailService';
 import { Mail, Clock, ShieldCheck, MessageSquare } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { ROUTE_SEO } from '../seo/routeMeta';
 import useScrollReveal from '../hooks/useScrollReveal';
 
 interface FormData {
@@ -21,10 +22,7 @@ interface FormData {
 const MAX_MESSAGE_LENGTH = 5000;
 
 export default function Contact() {
-  useDocumentTitle(
-    'Contact',
-    'Get in touch with Laminin Peptide Lab. Reach our research team via email or this contact form for technical support, supply enquiries, or quality questions.'
-  );
+  useDocumentTitle(ROUTE_SEO['/contact'].title, ROUTE_SEO['/contact'].description);
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',

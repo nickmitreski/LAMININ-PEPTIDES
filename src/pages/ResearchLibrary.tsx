@@ -17,6 +17,7 @@ import Card from '../components/ui/Card';
 import { Heading, Label, Text } from '../components/ui/Typography';
 import { PEPTIDE_PROFILES, CATEGORY_FILTERS } from '../data/peptideData';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { ROUTE_SEO } from '../seo/routeMeta';
 import { fetchResearchProfileOverrides, type ResearchProfileOverrideRow } from '../services/supabaseService';
 
 type CategoryTheme = {
@@ -106,10 +107,7 @@ const themeFor = (id: string): CategoryTheme =>
   CATEGORY_THEMES[id] ?? FALLBACK_THEME;
 
 export default function ResearchLibrary() {
-  useDocumentTitle(
-    'Research Library',
-    'Curated peptide research summaries with credible references — covering metabolic, regenerative, healing, and longevity research.'
-  );
+  useDocumentTitle(ROUTE_SEO['/research'].title, ROUTE_SEO['/research'].description);
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
   const [overrides, setOverrides] = useState<Record<string, ResearchProfileOverrideRow>>({});
   const [overrideError, setOverrideError] = useState(false);

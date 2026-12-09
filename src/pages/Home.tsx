@@ -12,16 +12,14 @@ import {
   WebsiteStructuredData,
 } from '../components/seo/StructuredData';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { HOME_SEO } from '../seo/routeMeta';
 
 function prefetchLibrary() {
   void import('../pages/Library');
 }
 
 export default function Home() {
-  useDocumentTitle(
-    'Laminin Peptide Lab — Research-Grade Peptides',
-    'Australian supplier of high-quality research peptides and laboratory materials. Transparent quality certificates, consistent purity, reliable supply for research applications.'
-  );
+  useDocumentTitle(HOME_SEO.title, HOME_SEO.description);
 
   useEffect(() => {
     let idleId: number | undefined;

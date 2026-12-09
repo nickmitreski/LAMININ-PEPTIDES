@@ -12,7 +12,7 @@ import SkipLink from './components/layout/SkipLink';
 import PageFallback from './components/routing/PageFallback';
 import ProtectedRoute from './components/admin/ProtectedRoute';
 import { AdminAuthProvider } from './context/AdminAuthContext';
-import EntryGate from './components/entry/EntryGate';
+import EntryGate, { WhenEntryOpen } from './components/entry/EntryGate';
 import ChatLauncher from './components/chat/ChatLauncher';
 import { ShopImagesProvider } from './context/ShopImagesContext';
 import AdminErrorBoundary from './components/admin/AdminErrorBoundary';
@@ -59,10 +59,14 @@ function App() {
     <Router>
       <AdminAuthProvider>
         <EntryGate>
-          <AnalyticsTracker />
+          <WhenEntryOpen>
+            <AnalyticsTracker />
+          </WhenEntryOpen>
           <SkipLink />
           <ScrollToTop />
-          <ChatLauncher />
+          <WhenEntryOpen>
+            <ChatLauncher />
+          </WhenEntryOpen>
           <div className="min-h-screen bg-platinum text-carbon-900">
             <Suspense fallback={<PageFallback />}>
               <Routes>

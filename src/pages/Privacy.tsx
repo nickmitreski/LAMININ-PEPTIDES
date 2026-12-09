@@ -2,14 +2,12 @@ import Section from '../components/layout/Section';
 import PageTopBanner from '../components/ui/PageTopBanner';
 import { Heading, Text } from '../components/ui/Typography';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { ROUTE_SEO } from '../seo/routeMeta';
 import useScrollReveal from '../hooks/useScrollReveal';
 
 /** Aligned with the published Privacy Policy (March 2026). */
 export default function Privacy() {
-  useDocumentTitle(
-    'Privacy Policy',
-    'How Laminin Peptide Lab collects, uses, and protects your personal information.'
-  );
+  useDocumentTitle(ROUTE_SEO['/privacy'].title, ROUTE_SEO['/privacy'].description);
   const { ref: contentRef, revealed: contentRevealed } = useScrollReveal<HTMLDivElement>();
 
   return (

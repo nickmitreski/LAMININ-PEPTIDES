@@ -4,6 +4,11 @@ Allow: /
 
 # Disallow admin routes
 Disallow: /admin/
+Disallow: /cart
+Disallow: /checkout
+Disallow: /order-confirmation
+Disallow: /order-status
+Disallow: /search
 
 # Sitemap
 Sitemap: https://lamininpeplab.com.au/sitemap.xml
