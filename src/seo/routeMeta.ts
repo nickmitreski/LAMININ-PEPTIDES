@@ -19,10 +19,10 @@ export interface RouteSeo {
 
 export const HOME_SEO: RouteSeo = {
   path: '/',
-  title: 'Buy Research Peptides Australia | Laminin Peptide Lab',
+  title: 'Buy Peptides Melbourne | Research Peptides Australia | Laminin',
   description:
-    'Buy research peptides in Australia from Laminin Peptide Lab: ≥99% purity standard, HPLC-verified batches with certificates of analysis, and express tracked shipping to Melbourne, Sydney, Brisbane and Australia-wide.',
-  h1: 'Laminin Peptide Lab: research peptides Australia',
+    'Buy peptides Melbourne from Laminin Peptide Lab: research peptides, laboratory research use only, ≥99% purity standard, batch COA, express tracked shipping Australia-wide.',
+  h1: 'Buy peptides Melbourne: research peptides from Laminin Peptide Lab',
 };
 
 export const ROUTE_SEO: Record<string, RouteSeo> = {
