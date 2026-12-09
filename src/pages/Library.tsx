@@ -16,15 +16,13 @@ import {
 } from '../data/peptides';
 import { getCollectionMetaBySlug, getPeptideIdsInCollectionSlug } from '../services/supabaseService';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { ROUTE_SEO } from '../seo/routeMeta';
 import { useShopImages } from '../context/ShopImagesContext';
 import useScrollReveal from '../hooks/useScrollReveal';
 
 export default function Library() {
   const { collectionSlug } = useParams<{ collectionSlug?: string }>();
-  useDocumentTitle(
-    'Compound Library',
-    'Browse our full compound library of research-grade peptides — categorised by application, with purity certificates available on request.'
-  );
+  useDocumentTitle(ROUTE_SEO['/library'].title, ROUTE_SEO['/library'].description);
   const location = useLocation();
   const [, setSearchParams] = useSearchParams();
   const [activeCategory, setActiveCategory] = useState<string>(peptideCategories[0]);

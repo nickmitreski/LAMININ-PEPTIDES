@@ -5,13 +5,11 @@ import CTACard from '../components/ui/CTACard';
 import { faqItems } from '../data/faq';
 import { HelpCircle, ShieldCheck, Mail } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { ROUTE_SEO } from '../seo/routeMeta';
 import useScrollReveal from '../hooks/useScrollReveal';
 
 export default function FAQ() {
-  useDocumentTitle(
-    'FAQ',
-    'Answers to common questions on certificates of analysis, purity standards, storage, shipping, manufacturing quality, and our purity assurance guarantee.'
-  );
+  useDocumentTitle(ROUTE_SEO['/faq'].title, ROUTE_SEO['/faq'].description);
   const { ref: accordionRef, revealed: accordionRevealed } = useScrollReveal<HTMLDivElement>();
   const { ref: ctaRef, revealed: ctaRevealed } = useScrollReveal<HTMLDivElement>();
 

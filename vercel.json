@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/((?!images/|assets/|fonts/|robots.txt|favicon.ico).*)",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     }
   ],
   "headers": [

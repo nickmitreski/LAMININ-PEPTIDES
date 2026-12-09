@@ -33,6 +33,7 @@ import { useToast } from '../context/ToastContext';
 import { ProductStructuredData } from '../components/seo/StructuredData';
 import { formatPrice } from '../lib/formatCurrency';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { productSeoDescription, productSeoTitle } from '../seo/routeMeta';
 import { useShopImages } from '../context/ShopImagesContext';
 import { CFG_CODE_TO_PEPTIDE_ID } from '../data/productMappings';
 
@@ -89,8 +90,12 @@ export default function ProductPage() {
   }, [peptideId]);
 
   useDocumentTitle(
-    copy?.metaTitle ?? peptide?.name ?? 'Research Compound',
-    copy?.metaDescription
+    peptide
+      ? productSeoTitle(peptide.id, copy?.metaTitle, peptide.name)
+      : copy?.metaTitle ?? 'Research Compound',
+    peptide
+      ? productSeoDescription(peptide.id, copy?.metaDescription, peptide.name)
+      : copy?.metaDescription
   );
 
   const productActive = peptide ? isProductActive(peptide.id) : true;
